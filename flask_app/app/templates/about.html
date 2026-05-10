@@ -1,0 +1,174 @@
+{% extends "base.html" %}
+
+{% block title %}About - Movie Recommendation System{% endblock %}
+
+{% block content %}
+<div class="container">
+    <h1>About MovieFlix</h1>
+    
+    <div class="about-content">
+        <section class="about-section">
+            <h2>🎬 What is MovieFlix?</h2>
+            <p>
+                MovieFlix is an intelligent movie recommendation system built with machine learning. 
+                It analyzes movie features like genres, cast, keywords, and plot summaries to recommend 
+                movies similar to your favorites.
+            </p>
+        </section>
+
+        <section class="about-section">
+            <h2>🧠 How Does It Work?</h2>
+            <div class="algorithm-steps">
+                <div class="step-box">
+                    <h3>1. Data Preprocessing</h3>
+                    <p>We preprocess movie data by extracting genres, cast, keywords, and plot summaries, 
+                    handling missing values, and removing duplicates.</p>
+                </div>
+                <div class="step-box">
+                    <h3>2. Feature Extraction</h3>
+                    <p>We use TF-IDF (Term Frequency-Inverse Document Frequency) vectorization to convert 
+                    textual features into numerical vectors.</p>
+                </div>
+                <div class="step-box">
+                    <h3>3. Similarity Calculation</h3>
+                    <p>We compute cosine similarity between movies to find the most similar movies 
+                    based on their feature vectors.</p>
+                </div>
+                <div class="step-box">
+                    <h3>4. Recommendations</h3>
+                    <p>When you select a movie, we rank all other movies by similarity score 
+                    and display the top recommendations.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="about-section">
+            <h2>📊 Dataset</h2>
+            <p>
+                Our system uses the TMDB 5000 Movies Dataset, which includes comprehensive information 
+                about thousands of movies including:
+            </p>
+            <ul class="feature-list">
+                <li>Movie titles and descriptions</li>
+                <li>Genres and keywords</li>
+                <li>Cast and crew information</li>
+                <li>Budget and revenue data</li>
+                <li>Release dates and ratings</li>
+                <li>Popularity metrics</li>
+            </ul>
+        </section>
+
+        <section class="about-section">
+            <h2>🛠️ Technologies</h2>
+            <div class="tech-stack">
+                <div class="tech-item">
+                    <strong>Backend:</strong> Flask, Python
+                </div>
+                <div class="tech-item">
+                    <strong>Machine Learning:</strong> Scikit-Learn, TF-IDF, Cosine Similarity
+                </div>
+                <div class="tech-item">
+                    <strong>Data Processing:</strong> Pandas, NumPy
+                </div>
+                <div class="tech-item">
+                    <strong>Frontend:</strong> HTML5, CSS3, JavaScript
+                </div>
+            </div>
+        </section>
+
+        <section class="about-section">
+            <h2>👥 Content-Based vs Collaborative Filtering</h2>
+            <p>
+                <strong>MovieFlix uses Content-Based Filtering:</strong>
+            </p>
+            <ul>
+                <li>Analyzes the actual content of movies (genres, cast, plot)</li>
+                <li>Doesn't require user ratings or behavior</li>
+                <li>Provides consistent results</li>
+                <li>Great for exploring similar movies</li>
+            </ul>
+        </section>
+
+        <section class="about-section">
+            <h2>⚡ Advantages of Our System</h2>
+            <ul>
+                <li>✅ Fast recommendations with precomputed similarity matrices</li>
+                <li>✅ Transparent recommendations based on movie features</li>
+                <li>✅ No cold start problem for new movies</li>
+                <li>✅ Scalable to large datasets</li>
+                <li>✅ Easy to explain why movies are recommended</li>
+            </ul>
+        </section>
+
+        <section class="about-section">
+            <h2>🚀 Future Enhancements</h2>
+            <ul>
+                <li>Hybrid recommendations combining content-based and collaborative filtering</li>
+                <li>User ratings and personalized recommendations</li>
+                <li>Movie posters and trailers</li>
+                <li>Real-time updates with new movie data</li>
+                <li>Advanced filtering by ratings, year, and genres</li>
+            </ul>
+        </section>
+    </div>
+</div>
+
+<style>
+.about-content {
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+.about-section {
+    margin: 40px 0;
+    padding: 20px;
+    background: #f8f9fa;
+    border-radius: 8px;
+    border-left: 4px solid #667eea;
+}
+
+.algorithm-steps {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 20px;
+    margin-top: 20px;
+}
+
+.step-box {
+    background: white;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+.step-box h3 {
+    color: #667eea;
+    margin-bottom: 10px;
+}
+
+.feature-list, .tech-stack {
+    margin-top: 15px;
+}
+
+.feature-list li, .tech-item {
+    margin: 10px 0;
+    padding-left: 20px;
+}
+
+.feature-list li:before {
+    content: "→ ";
+    color: #667eea;
+    font-weight: bold;
+    margin-left: -15px;
+    margin-right: 5px;
+}
+
+.tech-item {
+    background: white;
+    padding: 15px;
+    border-radius: 8px;
+    margin: 10px 0;
+}
+</style>
+
+{% endblock %}

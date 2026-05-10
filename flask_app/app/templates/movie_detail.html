@@ -1,0 +1,107 @@
+{% extends "base.html" %}
+
+{% block title %}{{ movie.title }} - Movie Recommendation System{% endblock %}
+
+{% block content %}
+<div class="container">
+    <!-- Movie Details Section -->
+    <div class="movie-detail-section">
+        <div class="movie-detail-header">
+            <div class="movie-detail-image">
+                <div class="movie-placeholder-large">🎬</div>
+            </div>
+            <div class="movie-detail-info">
+                <h1>{{ movie.title }}</h1>
+                
+                {% if movie.release_date %}
+                <p class="release-date">📅 Released: {{ movie.release_date }}</p>
+                {% endif %}
+                
+                {% if movie.runtime %}
+                <p class="runtime">⏱️ Runtime: {{ movie.runtime }} minutes</p>
+                {% endif %}
+                
+                <div class="movie-ratings">
+                    <div class="rating-box">
+                        <span class="label">Rating</span>
+                        <span class="value">{{ movie.vote_average }}/10</span>
+                    </div>
+                    <div class="rating-box">
+                        <span class="label">Votes</span>
+                        <span class="value">{{ movie.vote_count }}</span>
+                    </div>
+                    <div class="rating-box">
+                        <span class="label">Popularity</span>
+                        <span class="value">{{ movie.popularity|round(1) }}</span>
+                    </div>
+                </div>
+                
+                {% if movie.budget %}
+                <p class="budget">💰 Budget: ${{ "{:,.0f}".format(movie.budget) }}</p>
+                {% endif %}
+                
+                {% if movie.revenue %}
+                <p class="revenue">🎟️ Revenue: ${{ "{:,.0f}".format(movie.revenue) }}</p>
+                {% endif %}
+                
+                {% if movie.genres %}
+                <div class="genres">
+                    <strong>Genres:</strong>
+                    <p>{{ movie.genres }}</p>
+                </div>
+                {% endif %}
+                
+                {% if movie.overview %}
+                <div class="overview">
+                    <strong>Overview:</strong>
+                    <p>{{ movie.overview }}</p>
+                </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+
+    <!-- Recommendations Section -->
+    <section class="recommendations-section">
+        <h2>🎯 Recommended Movies</h2>
+        <p class="recommendation-note">Based on genres, cast, keywords, and plot similarity</p>
+        
+        <div class="movies-grid">
+            {% for rec in recommendations %}
+            <div class="movie-card">
+                <div class="movie-card-image">
+                    <div class="movie-placeholder">🎬</div>
+                    <span class="similarity-badge">{{ (rec.similarity_score * 100)|round(0)|int }}% Match</span>
+                </div>
+                <div class="movie-card-content">
+                    <h3 class="movie-title">{{ rec.title }}</h3>
+                    <p class="movie-genres">{{ rec.genres[:50] }}</p>
+                    <div class="movie-stats">
+                        <span class="rating">⭐ {{ rec.vote_average }}/10</span>
+                        <span class="popularity">📊 {{ rec.popularity|round(1) }}</span>
+                    </div>
+                    <a href="#" class="btn btn-primary btn-small">View Details</a>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </section>
+</div>
+
+{% endblock %}
+
+{% block extra_css %}
+<style>
+    .similarity-badge {
+        position: absolute;
+        top: 10px;
+        right: 10px;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+        padding: 5px 10px;
+        border-radius: 20px;
+        font-size: 12px;
+        font-weight: bold;
+    }
+</style>
+{% endblock %}

@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+
+{% block title %}Browse Movies - Movie Recommendation System{% endblock %}
+
+{% block content %}
+<div class="container">
+    <h1>Browse Movies</h1>
+    
+    <div class="filter-section">
+        <input type="text" id="filterInput" placeholder="Filter movies..." class="filter-input">
+    </div>
+
+    <div class="movies-grid">
+        {% for movie in movies %}
+        <div class="movie-card">
+            <div class="movie-card-image">
+                <div class="movie-placeholder">🎬</div>
+            </div>
+            <div class="movie-card-content">
+                <h3 class="movie-title">{{ movie.title }}</h3>
+                <p class="movie-genres">{{ movie.genres[:50] }}</p>
+                <div class="movie-stats">
+                    <span class="rating">⭐ {{ movie.vote_average }}/10</span>
+                    <span class="year">📅 {{ movie.release_year }}</span>
+                </div>
+                <a href="{{ url_for('main.movie_detail', movie_id=loop.index0) }}" class="btn btn-primary btn-small">View Details</a>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+
+    <!-- Pagination -->
+    <div class="pagination">
+        {% if page > 1 %}
+            <a href="{{ url_for('main.movies', page=page-1) }}" class="btn btn-secondary">← Previous</a>
+        {% endif %}
+        
+        <span class="page-info">Page {{ page }} of {{ total_pages }}</span>
+        
+        {% if page < total_pages %}
+            <a href="{{ url_for('main.movies', page=page+1) }}" class="btn btn-secondary">Next →</a>
+        {% endif %}
+    </div>
+</div>
+
+<script>
+document.getElementById('filterInput').addEventListener('keyup', function() {
+    const filter = this.value.toLowerCase();
+    const cards = document.querySelectorAll('.movie-card');
+    cards.forEach(card => {
+        const title = card.querySelector('.movie-title').textContent.toLowerCase();
+        card.style.display = title.includes(filter) ? '' : 'none';
+    });
+});
+</script>
+
+{% endblock %}

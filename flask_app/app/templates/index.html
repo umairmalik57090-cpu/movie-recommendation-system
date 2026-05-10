@@ -1,0 +1,101 @@
+{% extends "base.html" %}
+
+{% block title %}Home - Movie Recommendation System{% endblock %}
+
+{% block content %}
+<div class="hero">
+    <div class="hero-content">
+        <h1>Welcome to MovieFlix</h1>
+        <p>Discover movies tailored to your taste</p>
+        <div class="hero-search">
+            <input type="text" id="heroSearch" placeholder="Search for your favorite movie..." class="hero-search-input">
+            <button class="hero-search-btn">Search</button>
+        </div>
+    </div>
+</div>
+
+<div class="container">
+    <!-- Featured Movies Section -->
+    <section class="featured-section">
+        <h2>🌟 Top Rated Movies</h2>
+        <div class="movies-grid">
+            {% for movie in featured_movies %}
+            <div class="movie-card">
+                <div class="movie-card-image">
+                    <div class="movie-placeholder">🎬</div>
+                </div>
+                <div class="movie-card-content">
+                    <h3 class="movie-title">{{ movie.title }}</h3>
+                    <p class="movie-genres">{{ movie.genres[:50] }}...</p>
+                    <div class="movie-stats">
+                        <span class="rating">⭐ {{ movie.vote_average }}/10</span>
+                        <span class="popularity">📊 {{ movie.popularity|round(1) }}</span>
+                    </div>
+                    <a href="{{ url_for('main.movie_detail', movie_id=loop.index0) }}" class="btn btn-primary">View Details</a>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </section>
+
+    <!-- Quick Links Section -->
+    <section class="quick-links">
+        <div class="link-card">
+            <h3>📚 Browse All Movies</h3>
+            <p>Explore our complete catalog of movies</p>
+            <a href="{{ url_for('main.movies') }}" class="btn btn-secondary">Browse</a>
+        </div>
+        <div class="link-card">
+            <h3>📈 Statistics</h3>
+            <p>View detailed statistics about our dataset</p>
+            <a href="{{ url_for('main.stats') }}" class="btn btn-secondary">View Stats</a>
+        </div>
+        <div class="link-card">
+            <h3>ℹ️ Learn More</h3>
+            <p>Understand how our recommendation system works</p>
+            <a href="{{ url_for('main.about') }}" class="btn btn-secondary">About Us</a>
+        </div>
+    </section>
+
+    <!-- Info Section -->
+    <section class="info-section">
+        <h2>How It Works</h2>
+        <div class="steps">
+            <div class="step">
+                <div class="step-number">1</div>
+                <h3>Browse Movies</h3>
+                <p>Explore our collection of thousands of movies</p>
+            </div>
+            <div class="step">
+                <div class="step-number">2</div>
+                <h3>Select a Movie</h3>
+                <p>Click on any movie to view its details</p>
+            </div>
+            <div class="step">
+                <div class="step-number">3</div>
+                <h3>Get Recommendations</h3>
+                <p>Receive personalized recommendations based on content similarity</p>
+            </div>
+        </div>
+    </section>
+</div>
+
+{% endblock %}
+
+{% block extra_js %}
+<script>
+document.getElementById('heroSearch').addEventListener('keypress', function(e) {
+    if (e.key === 'Enter') {
+        const query = this.value;
+        window.location.href = `/movies?search=${encodeURIComponent(query)}`;
+    }
+});
+
+document.querySelector('.hero-search-btn').addEventListener('click', function() {
+    const query = document.getElementById('heroSearch').value;
+    if (query) {
+        window.location.href = `/movies?search=${encodeURIComponent(query)}`;
+    }
+});
+</script>
+{% endblock %}
